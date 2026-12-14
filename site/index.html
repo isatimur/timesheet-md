@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet · Give your agent your hours, get a clean timesheet to print or send.</title>
+<meta name="description" content="Give your agent your hours, get a clean timesheet to print or send. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/timesheet-md/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Timesheet">
+<meta property="og:description" content="Give your agent your hours, get a clean timesheet to print or send.">
+<meta property="og:url" content="https://isatimur.github.io/timesheet-md/">
+<meta property="og:image" content="https://isatimur.github.io/timesheet-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Timesheet: a weekly timesheet printed on a wooden desk next to a pen.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="timesheet-md home">timesheet</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#examples">Examples</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#install">Get started</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">timesheet</h1>
+        <p class="lede">Give your agent your hours, get a clean timesheet to print or send.</p>
+        <div class="cta">
+          <a class="btn btn-big" href="#install">Get started <span aria-hidden="true">&rarr;</span></a>
+          <a class="link-line" href="https://github.com/isatimur/timesheet-md">View source</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/timesheet-md</code></p>
+      </div>
+      <div class="desk">
+        <svg class="plant" viewBox="0 0 300 300" aria-hidden="true" focusable="false"><g><g transform="translate(150 170) rotate(-100) scale(1.1)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#2f7d32"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(150 170) rotate(-70) scale(1.2)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#3f9440"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(150 170) rotate(-40) scale(1.15)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#27692c"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(150 170) rotate(-130) scale(1.0)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#4aa44a"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(150 170) rotate(-10) scale(1.05)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#358a38"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(150 170) rotate(-160) scale(0.95)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#2f7d32"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(140 190) rotate(-95) scale(0.8)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#3f9440"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(160 190) rotate(-55) scale(0.85)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#27692c"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(150 200) rotate(-25) scale(0.8)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#4aa44a"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(144 204) rotate(-140) scale(0.8)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#358a38"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(150 170) rotate(20) scale(0.8)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#2f7d32"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g><g transform="translate(150 170) rotate(-185) scale(0.75)"><path d="M0 0 C14 -22 44 -26 72 -6 C46 16 16 20 0 0Z" fill="#3f9440"/><path d="M2 0 C24 -6 46 -8 68 -6" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></g></g><path d="M92 196 h116 l-14 74 a14 14 0 0 1 -14 11 h-60 a14 14 0 0 1 -14 -11z" fill="#f1ede6"/><path d="M92 196 h116 l-3 16 h-110z" fill="#e4ded3"/><ellipse cx="150" cy="198" rx="58" ry="7" fill="#3b2a18" opacity=".85"/></svg>
+        <a class="sheet" href="examples/design-week-office.html"><img src="shots/office.jpg" width="1588" height="2246" alt="A weekly timesheet in the office theme: boxed grid, one row per entry, day totals, project totals and signature lines"></a>
+        <div class="pen" aria-hidden="true"><i class="grip"></i><i class="body"></i><i class="tip"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 id="how-title">Tell your agent the hours. Get the page.</h2>
+      <blockquote class="ask">&ldquo;Make my timesheet for the week of 2 March for Brightwater Studio. Forty-eight pounds an hour, rounded to 15 minutes.&rdquo;</blockquote>
+      <ol class="steps">
+        <li><h3>Say what you worked</h3><p>Paste your notes or your calendar. The agent asks only for what is missing: the client, the rate, the rounding rule.</p></li>
+        <li><h3>It checks every minute</h3><p>It writes one small JSON file and validates it. Overlaps, a break longer than the shift and dates outside the period stop here, with a plain fix.</p></li>
+        <li><h3>Print it or send it</h3><p>It renders one HTML page in the theme you pick. Open it, print it with signature lines, or save it as PDF.</p></li>
+      </ol>
+      <ul class="facts">
+        <li><b>Exact maths.</b> Minutes are whole numbers and money is in minor units. No floating point in any total.</li>
+        <li><b>Overnight shifts.</b> A shift that crosses midnight counts on the day it starts.</li>
+        <li><b>Overtime split.</b> Daily and weekly thresholds, with a pay multiplier you choose.</li>
+        <li><b>Blank fill-in sheet.</b> Print an empty week with the worker and client filled in.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="themes" class="band" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="kicker">Five themes</p>
+      <h2 id="themes-title">One timesheet, five ways to print it.</h2>
+      <p class="section-lede">Every image is real output from the engine, rendered from the same file. Open one to see the page itself.</p>
+      <div class="themes">
+        <figure><a class="page" href="examples/design-week-office.html"><img src="shots/office.jpg" width="1588" height="2246" loading="lazy" alt="Office theme: heavy caps headline, boxed grid and grey header cells"></a><figcaption><b>office</b>The classic boxed sheet. Payroll reads it at a glance.</figcaption></figure>
+        <figure><a class="page" href="examples/design-week-payroll.html"><img src="shots/payroll.jpg" width="1588" height="2246" loading="lazy" alt="Payroll theme: green-bar computer paper with monospace figures and pin-feed holes"></a><figcaption><b>payroll</b>Green-bar line-printer paper with pin-feed holes.</figcaption></figure>
+        <figure><a class="page" href="examples/design-week-studio.html"><img src="shots/studio.jpg" width="1588" height="2246" loading="lazy" alt="Studio theme: italic serif headline, hairline rules, navy ink and an ochre accent"></a><figcaption><b>studio</b>Serif headline and hairline rules, for freelancers.</figcaption></figure>
+        <figure><a class="page" href="examples/design-week-shift.html"><img src="shots/shift.jpg" width="1588" height="2246" loading="lazy" alt="Shift theme: condensed caps, a hazard-stripe band, black and safety yellow"></a><figcaption><b>shift</b>Hazard stripes, black and yellow, for the site office.</figcaption></figure>
+        <figure><a class="page" href="examples/design-week-ledger.html"><img src="shots/ledger.jpg" width="1588" height="2246" loading="lazy" alt="Ledger theme: ruled green paper with a red margin double rule and a Baskerville headline"></a><figcaption><b>ledger</b>A bookkeeper&rsquo;s ruled page with a red margin.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="kicker">Install</p>
+      <h2 id="install-title">Three ways in.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/timesheet-md
+/plugin install timesheet-md@timesheet-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/timesheet-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/timesheet-md render timesheet.json --out timesheet.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. PDF export uses Playwright when you have it.</p>
+    </div>
+  </section>
+
+  <section id="examples" class="band" aria-labelledby="examples-title">
+    <div class="wrap">
+      <p class="kicker">Examples</p>
+      <h2 id="examples-title">Six sheets to start from.</h2>
+      <p class="section-lede">All names and businesses are invented. Each page opens as real, printable HTML.</p>
+      <div class="examples">
+        <a href="examples/design-week-office.html"><img src="shots/example-design-week.jpg" width="1588" height="2246" loading="lazy" alt="Weekly timesheet for a freelance designer, office theme"><span><b>Design week</b>Two rates, rounded to 15 minutes.</span></a>
+        <a href="examples/night-shifts-shift.html"><img src="shots/example-night-shifts.jpg" width="1588" height="2246" loading="lazy" alt="Fortnight timesheet of night shifts with overtime, shift theme"><span><b>Night shifts</b>Across midnight, daily and weekly overtime.</span></a>
+        <a href="examples/consulting-month-studio.html"><img src="shots/example-consulting-month.jpg" width="1588" height="2246" loading="lazy" alt="Monthly consulting timesheet in German, studio theme"><span><b>Consulting month</b>German labels, weekly overtime.</span></a>
+        <a href="examples/blank-week-payroll.html"><img src="shots/example-blank-week.jpg" width="1588" height="2246" loading="lazy" alt="Blank weekly timesheet with empty rows to fill in by hand, payroll theme"><span><b>Blank week</b>Fill in by hand.</span></a>
+        <a href="examples/arabic-week-ledger.html"><img src="shots/example-arabic-week.jpg" width="1588" height="2246" loading="lazy" alt="Weekly timesheet in Arabic, set right to left, ledger theme"><span><b>Arabic week</b>Right to left, Sunday start.</span></a>
+        <a href="examples/japan-fortnight-payroll.html"><img src="shots/example-japan-fortnight.jpg" width="1588" height="2246" loading="lazy" alt="Fortnight timesheet in Japanese with yen amounts, payroll theme"><span><b>Japanese fortnight</b>Yen has no minor units.</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">timesheet</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/timesheet-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

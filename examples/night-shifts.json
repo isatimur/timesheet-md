@@ -1,0 +1,113 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/timesheet-md/main/schema/timesheet-md.schema.json",
+  "worker": {
+    "name": "Idris Okafor",
+    "role": "Night security officer",
+    "id": "E-2207"
+  },
+  "client": {
+    "name": "Harbourlight Facilities Ltd",
+    "reference": "Site 4, North gate"
+  },
+  "period": {
+    "kind": "fortnight",
+    "start": "2026-03-02"
+  },
+  "currency": "USD",
+  "locale": "en-US",
+  "rate": "21.50",
+  "rounding": {
+    "increment": 15,
+    "mode": "nearest"
+  },
+  "overtime": {
+    "dailyAfter": 8,
+    "weeklyAfter": 40,
+    "multiplier": 1.5
+  },
+  "entries": [
+    {
+      "date": "2026-03-02",
+      "start": "21:00",
+      "end": "07:00",
+      "break": 45,
+      "project": "North gate",
+      "task": "Night patrol"
+    },
+    {
+      "date": "2026-03-03",
+      "start": "21:00",
+      "end": "06:00",
+      "break": 30,
+      "project": "North gate",
+      "task": "Night patrol"
+    },
+    {
+      "date": "2026-03-04",
+      "start": "21:00",
+      "end": "05:30",
+      "break": 30,
+      "project": "North gate",
+      "task": "Night patrol"
+    },
+    {
+      "date": "2026-03-05",
+      "start": "21:00",
+      "end": "06:10",
+      "break": 30,
+      "project": "North gate",
+      "task": "Night patrol"
+    },
+    {
+      "date": "2026-03-06",
+      "start": "22:00",
+      "end": "06:00",
+      "break": 30,
+      "project": "Warehouse B",
+      "task": "Stock watch"
+    },
+    {
+      "date": "2026-03-09",
+      "start": "21:00",
+      "end": "06:00",
+      "break": 30,
+      "project": "North gate",
+      "task": "Night patrol"
+    },
+    {
+      "date": "2026-03-10",
+      "start": "21:00",
+      "end": "06:00",
+      "break": 30,
+      "project": "North gate",
+      "task": "Night patrol"
+    },
+    {
+      "date": "2026-03-11",
+      "start": "21:00",
+      "end": "06:20",
+      "break": 30,
+      "project": "North gate",
+      "task": "Night patrol"
+    },
+    {
+      "date": "2026-03-12",
+      "start": "21:00",
+      "end": "06:00",
+      "break": 30,
+      "project": "North gate",
+      "task": "Night patrol"
+    },
+    {
+      "date": "2026-03-13",
+      "start": "22:00",
+      "end": "07:15",
+      "break": 45,
+      "project": "Warehouse B",
+      "task": "Stock watch"
+    }
+  ],
+  "theme": "shift",
+  "paper": "a4",
+  "lang": "en"
+}

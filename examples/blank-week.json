@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/timesheet-md/main/schema/timesheet-md.schema.json",
+  "worker": {
+    "name": "Priya Venkataraman"
+  },
+  "client": {
+    "name": "Oakline Garden Centre"
+  },
+  "period": {
+    "kind": "week",
+    "start": "2026-03-09"
+  },
+  "blank": true,
+  "theme": "payroll",
+  "paper": "a4",
+  "lang": "en"
+}

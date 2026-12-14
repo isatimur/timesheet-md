@@ -1,0 +1,113 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/timesheet-md/main/schema/timesheet-md.schema.json",
+  "worker": {
+    "name": "斎藤 みなみ",
+    "role": "イラストレーター"
+  },
+  "client": {
+    "name": "青葉出版",
+    "reference": "案件 A-08"
+  },
+  "period": {
+    "kind": "fortnight",
+    "start": "2026-03-02"
+  },
+  "currency": "JPY",
+  "locale": "ja-JP",
+  "rate": "3200",
+  "rounding": {
+    "increment": 10,
+    "mode": "nearest"
+  },
+  "entries": [
+    {
+      "date": "2026-03-02",
+      "start": "10:00",
+      "end": "12:00",
+      "break": 0,
+      "project": "表紙",
+      "task": "ラフ"
+    },
+    {
+      "date": "2026-03-02",
+      "start": "13:00",
+      "end": "17:30",
+      "break": 0,
+      "project": "表紙",
+      "task": "線画"
+    },
+    {
+      "date": "2026-03-04",
+      "start": "10:00",
+      "end": "16:00",
+      "break": 60,
+      "project": "表紙",
+      "task": "着彩"
+    },
+    {
+      "date": "2026-03-05",
+      "start": "11:00",
+      "end": "18:00",
+      "break": 60,
+      "project": "挿絵",
+      "task": "下描き"
+    },
+    {
+      "date": "2026-03-09",
+      "start": "10:00",
+      "end": "17:00",
+      "break": 60,
+      "project": "挿絵",
+      "task": "線画"
+    },
+    {
+      "date": "2026-03-10",
+      "start": "10:00",
+      "end": "15:30",
+      "break": 30,
+      "project": "挿絵",
+      "task": "着彩"
+    },
+    {
+      "date": "2026-03-12",
+      "start": "10:30",
+      "end": "16:00",
+      "break": 30,
+      "project": "挿絵",
+      "task": "修正"
+    }
+  ],
+  "labels": {
+    "titleFortnight": "二週間の作業時間表",
+    "worker": "担当",
+    "client": "依頼元",
+    "reference": "参照",
+    "period": "期間",
+    "day": "日付",
+    "project": "案件・作業",
+    "start": "開始",
+    "end": "終了",
+    "break": "休憩",
+    "hours": "時間",
+    "overtime": "残業",
+    "rate": "単価",
+    "amount": "金額",
+    "dayTotal": "日計",
+    "total": "合計",
+    "byProject": "案件別",
+    "byWeek": "週別",
+    "regular": "通常",
+    "noProject": "案件なし",
+    "amountDue": "請求金額",
+    "notes": "メモ",
+    "workerSignature": "担当者署名",
+    "approvedBy": "承認者",
+    "date": "日付",
+    "roundNearest": "時間は{n}分単位で丸め",
+    "regularPay": "通常分",
+    "overtimePay": "残業分"
+  },
+  "theme": "payroll",
+  "paper": "a4",
+  "lang": "ja"
+}

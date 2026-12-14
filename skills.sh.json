@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Timesheet",
+      "description": "Give your agent your hours, get a clean timesheet to print or send.",
+      "skills": ["timesheet-md"]
+    }
+  ]
+}

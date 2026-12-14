@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "timesheet-md",
+  "displayName": "Timesheet",
+  "version": "0.1.0",
+  "description": "Give your agent your hours, get a clean timesheet to print or send. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/timesheet-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/timesheet-md/",
+  "repository": "https://github.com/isatimur/timesheet-md",
+  "license": "MIT",
+  "keywords": ["timesheet", "hours", "overtime", "print", "agent-skill", "claude-code", "claude-skill"]
+}

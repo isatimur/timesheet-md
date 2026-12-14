@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/timesheet-md/main/schema/timesheet-md.schema.json",
+  "worker": {
+    "name": "Maren Holt",
+    "role": "Freelance product designer",
+    "id": "FL-0412"
+  },
+  "client": {
+    "name": "Brightwater Studio",
+    "reference": "PO 2291"
+  },
+  "period": {
+    "kind": "week",
+    "start": "2026-03-02"
+  },
+  "currency": "GBP",
+  "locale": "en-GB",
+  "rate": "48.00",
+  "rounding": {
+    "increment": 15,
+    "mode": "nearest"
+  },
+  "entries": [
+    {
+      "date": "2026-03-02",
+      "start": "09:00",
+      "end": "12:30",
+      "break": 0,
+      "project": "Onboarding flow",
+      "task": "Wireframes and review"
+    },
+    {
+      "date": "2026-03-02",
+      "start": "13:15",
+      "end": "17:40",
+      "break": 0,
+      "project": "Onboarding flow",
+      "task": "Prototype"
+    },
+    {
+      "date": "2026-03-03",
+      "start": "09:10",
+      "end": "17:25",
+      "break": 45,
+      "project": "Onboarding flow",
+      "task": "Usability test prep"
+    },
+    {
+      "date": "2026-03-04",
+      "start": "08:50",
+      "end": "13:00",
+      "break": 15,
+      "project": "Design system",
+      "task": "Button and form tokens"
+    },
+    {
+      "date": "2026-03-04",
+      "start": "14:00",
+      "end": "18:20",
+      "break": 0,
+      "project": "Onboarding flow",
+      "task": "Visual polish",
+      "rate": "52.00"
+    },
+    {
+      "date": "2026-03-05",
+      "start": "09:00",
+      "end": "16:30",
+      "break": 30,
+      "project": "Design system",
+      "task": "Documentation"
+    },
+    {
+      "date": "2026-03-06",
+      "start": "10:00",
+      "end": "15:00",
+      "break": 30,
+      "project": "Brand refresh",
+      "task": "Moodboards"
+    }
+  ],
+  "notes": "Visual polish was billed at the rush rate agreed on 3 March.",
+  "theme": "office",
+  "paper": "a4",
+  "lang": "en"
+}

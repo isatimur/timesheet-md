@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet · Priya Venkataraman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#e6e6e1;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+.card{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * var(--scale, 1) * 9pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 36px rgba(0,0,0,.14);overflow-wrap:anywhere}
+.card-head{flex:none}
+.card-body{flex:1 1 auto;min-height:0;overflow:hidden}
+.card-foot{flex:none}
+.meta{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:.6em 1.6em}
+.meta dt{font-size:.78em;text-transform:uppercase;letter-spacing:.08em}
+.meta dd{min-height:1.5em;overflow-wrap:anywhere}
+.meta dd small{display:block;font-size:.85em;opacity:.7}
+.meta .fill dd{border-bottom:.3mm solid currentColor;opacity:.55;height:1.6em}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:start;vertical-align:middle;overflow-wrap:anywhere}
+th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ts .c-day{width:15%}.ts .c-time{width:9%}.ts .c-break{width:8%}.ts .c-hours{width:9%}.ts .c-ot{width:11%}.ts .c-rate{width:10%}.ts .c-amt{width:12%}
+.ts td.proj small{display:block;opacity:.7;font-size:.88em}
+.ts td.proj{padding-inline-end:1em}
+.ts .again .c-day{opacity:0}
+.ts td small.next{font-size:.7em;opacity:.7;white-space:nowrap}
+.card.roomy .ts td{padding-block:.95em}
+.card.roomy .ts .blank td{height:4.1em}
+.card.roomy .sums{margin-top:2.4em}
+.card.roomy .card-head .meta{margin-block:1.6em 1.8em}
+.card.dense .ts td{padding-block:.26em}
+.card.dense .ts th{padding-block:.35em}
+.card.dense .ts .c-day{width:12%}
+.card.dense .ts td.proj small{display:inline;margin-inline-start:.6em}
+.card.dense .ts .blank td{height:1.9em}
+.card.dense .sums{margin-top:1.1em}
+.card.dense .card-title{font-size:2.4em}
+.card.dense .meta{margin-block:.7em .8em}
+.card.dense .sig .line{height:2.4em}
+.sums{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:1.6em;margin-top:1.6em;align-items:start}
+.sums h2{font-size:.82em;text-transform:uppercase;letter-spacing:.09em;margin-bottom:.5em}
+.sums table td,.sums table th{padding:.22em 0}
+.sums .num{padding-inline-start:.6em}
+.tot div{display:flex;justify-content:space-between;gap:1em;padding:.22em 0}
+.tot dd{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.tot div{flex-wrap:wrap}
+.tot dd{margin-inline-start:auto}
+.tot .due{margin-top:.4em;padding-top:.5em;font-weight:700}
+.tot .blankline dt{white-space:nowrap}
+.tot .blankline dd{flex:1 0 50%;margin-inline-start:1em;height:1.8em;border-bottom:.3mm solid currentColor;opacity:.55}
+.card .ts .blank td{border-bottom:.25mm solid rgba(0,0,0,.5)}
+.card .ts .blank td+td{border-inline-start:.2mm solid rgba(0,0,0,.22)}
+.scribble{margin-top:1.8em}
+.scribble b{font-size:.82em;text-transform:uppercase;letter-spacing:.09em}
+.scribble div{height:13em;margin-top:.4em;background:repeating-linear-gradient(to bottom,transparent 0,transparent 2.4em,rgba(0,0,0,.3) 2.4em,rgba(0,0,0,.3) calc(2.4em + .25mm))}
+.rules{margin-top:1.2em;font-size:.82em;opacity:.8}
+.notes{margin-top:.8em;font-size:.9em}
+.notes p+p{margin-top:.4em}
+.card-foot .sigs{display:grid;grid-template-columns:2fr 1fr 2fr 1fr;gap:1.6em;align-items:end}
+.sig .line{display:block;height:3.4em;border-bottom:.3mm solid currentColor}
+.sig .cap{display:block;margin-top:.35em;font-size:.78em;text-transform:uppercase;letter-spacing:.08em}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .card{box-shadow:none}
+}
+
+.theme-shift{background:#fff;color:#101010;font-family:"Barlow","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;padding:calc(var(--k)*20mm) calc(var(--k)*13mm) calc(var(--k)*11mm);font-size:calc(var(--k)*var(--scale,1)*9.4pt)}
+.theme-shift::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--k)*8mm);background:repeating-linear-gradient(-45deg,#101010 0,#101010 calc(var(--k)*3.2mm),#ffd200 calc(var(--k)*3.2mm),#ffd200 calc(var(--k)*6.4mm))}
+.theme-shift .card-title{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:3.7em;line-height:.9;text-transform:uppercase;letter-spacing:.005em}
+.theme-shift .meta{margin:1em 0 1.2em;background:#101010;color:#fff;padding:.8em 1em}
+.theme-shift .meta dt{color:#ffd200;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:600;font-size:.9em;letter-spacing:.14em}
+.theme-shift .meta dd{font-weight:600;font-size:1.1em}
+.theme-shift .meta .fill dd{border-bottom-color:#fff}
+.theme-shift .ts th{background:#ffd200;color:#101010;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:.95em;letter-spacing:.1em;padding:.45em .55em;border-bottom:.8mm solid #101010}
+.theme-shift .ts td{padding:.5em .55em;border-bottom:.25mm solid #101010}
+.theme-shift .ts td.c-day{font-family:"Barlow Condensed",Arial,sans-serif;font-size:1.1em;text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+.theme-shift .ts td.c-day b{font-weight:800}
+.theme-shift .ts .off td{background:#f2f2ee;color:#6c6c68}
+.theme-shift .ts .blank td{height:2.8em}
+.theme-shift .ts .daytotal td{font-weight:700;background:#fff8cc}
+.theme-shift .ts .grand td{background:#101010;color:#ffd200;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;text-transform:uppercase;font-size:1.25em;padding:.5em .55em;letter-spacing:.04em}
+.theme-shift .sums h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:1.1em;letter-spacing:.14em;background:#ffd200;padding:.25em .5em;margin-bottom:.4em}
+.theme-shift .sums table td{border-bottom:.2mm solid #101010}
+.theme-shift .tot .due{background:#101010;color:#ffd200;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:1.45em;padding:.3em .5em;margin-top:.5em;text-transform:uppercase}
+.theme-shift .dec{opacity:.6;font-weight:400}
+.theme-shift .rules{font-weight:500;border-top:.5mm solid #101010;padding-top:.6em}
+.theme-shift .sig .line{border-bottom-width:.5mm}
+.theme-shift .sig .cap{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:700;letter-spacing:.14em;font-size:.9em}
+
+</style>
+</head>
+<body>
+<article class="card theme-shift roomy" style="--w:210mm;--h:297mm;--k:1.0000">
+<header class="card-head">
+<h1 class="card-title" dir="auto">Weekly timesheet</h1>
+<dl class="meta" style="--cols:4"><div><dt>Worker</dt><dd dir="auto">Priya Venkataraman</dd></div><div><dt>Client</dt><dd dir="auto">Oakline Garden Centre</dd></div><div><dt>Period</dt><dd>Mar 9 – Mar 15, 2026</dd></div><div class="fill"><dt>Worker ID</dt><dd dir="auto"></dd></div></dl>
+</header>
+<div class="card-body">
+<table class="ts"><thead><tr><th class="c-day" scope="col">Day</th><th class="c-proj" scope="col">Project and task</th><th class="c-time num" scope="col">Start</th><th class="c-time num" scope="col">End</th><th class="c-break num" scope="col">Break</th><th class="c-hours num" scope="col">Hours</th></tr></thead><tbody><tr class="blank"><td class="c-day"><b>Mon</b> Mar 9</td><td></td><td></td><td></td><td></td><td></td></tr><tr class="blank"><td class="c-day"><b>Tue</b> Mar 10</td><td></td><td></td><td></td><td></td><td></td></tr><tr class="blank"><td class="c-day"><b>Wed</b> Mar 11</td><td></td><td></td><td></td><td></td><td></td></tr><tr class="blank"><td class="c-day"><b>Thu</b> Mar 12</td><td></td><td></td><td></td><td></td><td></td></tr><tr class="blank"><td class="c-day"><b>Fri</b> Mar 13</td><td></td><td></td><td></td><td></td><td></td></tr><tr class="blank"><td class="c-day"><b>Sat</b> Mar 14</td><td></td><td></td><td></td><td></td><td></td></tr><tr class="blank"><td class="c-day"><b>Sun</b> Mar 15</td><td></td><td></td><td></td><td></td><td></td></tr></tbody><tfoot><tr class="grand"><td colspan="5">Total</td><td></td></tr></tfoot></table>
+<section class="sums blank-sums"><dl class="tot" style="grid-column:1/-1;width:55%;margin-inline-start:auto"><div class="blankline "><dt>Regular</dt><dd></dd></div><div class="blankline "><dt>Overtime</dt><dd></dd></div><div class="blankline "><dt>Total</dt><dd></dd></div><div class="blankline due"><dt>Amount due</dt><dd></dd></div></dl></section>
+<div class="scribble"><b>Notes</b><div></div></div>
+
+</div>
+<footer class="card-foot"><div class="sigs"><div class="sig"><span class="line"></span><span class="cap">Worker signature</span></div><div class="sig"><span class="line"></span><span class="cap">Date</span></div><div class="sig"><span class="line"></span><span class="cap">Approved by</span></div><div class="sig"><span class="line"></span><span class="cap">Date</span></div></div></footer>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.card').forEach(function(c){var b=c.querySelector('.card-body');var s=1;c.style.setProperty('--scale','1');while(b&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)&&s>0.5){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(b&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

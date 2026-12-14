@@ -1,0 +1,92 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/timesheet-md/main/schema/timesheet-md.schema.json",
+  "worker": {
+    "name": "ليلى المنصوري",
+    "role": "مصممة جرافيك",
+    "id": "م-١٠٤"
+  },
+  "client": {
+    "name": "استوديو الواحة",
+    "reference": "طلب ٣٣٠"
+  },
+  "period": {
+    "kind": "week",
+    "start": "2026-03-08",
+    "weekStart": "sun"
+  },
+  "currency": "AED",
+  "locale": "ar-AE-u-nu-latn",
+  "rate": "120.00",
+  "rounding": {
+    "increment": 30,
+    "mode": "nearest"
+  },
+  "entries": [
+    {
+      "date": "2026-03-08",
+      "start": "09:00",
+      "end": "13:00",
+      "break": 0,
+      "project": "هوية بصرية",
+      "task": "شعار"
+    },
+    {
+      "date": "2026-03-09",
+      "start": "09:30",
+      "end": "16:30",
+      "break": 30,
+      "project": "هوية بصرية",
+      "task": "دليل الاستخدام"
+    },
+    {
+      "date": "2026-03-10",
+      "start": "10:00",
+      "end": "15:00",
+      "break": 0,
+      "project": "موقع إلكتروني",
+      "task": "تصميم الصفحات"
+    },
+    {
+      "date": "2026-03-12",
+      "start": "09:00",
+      "end": "14:30",
+      "break": 30,
+      "project": "موقع إلكتروني",
+      "task": "مراجعة"
+    }
+  ],
+  "labels": {
+    "titleWeek": "جدول الساعات الأسبوعي",
+    "worker": "العاملة",
+    "workerId": "الرقم",
+    "client": "العميل",
+    "reference": "المرجع",
+    "period": "الفترة",
+    "day": "اليوم",
+    "project": "المشروع والمهمة",
+    "start": "البداية",
+    "end": "النهاية",
+    "break": "الاستراحة",
+    "hours": "الساعات",
+    "overtime": "إضافي",
+    "rate": "السعر",
+    "amount": "المبلغ",
+    "dayTotal": "مجموع اليوم",
+    "total": "المجموع",
+    "byProject": "حسب المشروع",
+    "byWeek": "حسب الأسبوع",
+    "regular": "عادي",
+    "noProject": "بلا مشروع",
+    "amountDue": "المبلغ المستحق",
+    "notes": "ملاحظات",
+    "workerSignature": "توقيع العاملة",
+    "approvedBy": "اعتمده",
+    "date": "التاريخ",
+    "roundNearest": "تقريب الوقت إلى أقرب {n} دقيقة",
+    "regularPay": "أجر عادي",
+    "overtimePay": "أجر إضافي"
+  },
+  "theme": "ledger",
+  "paper": "a4",
+  "lang": "ar"
+}

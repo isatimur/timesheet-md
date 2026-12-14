@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet · Maren Holt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#e6e6e1;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+.card{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * var(--scale, 1) * 9pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 36px rgba(0,0,0,.14);overflow-wrap:anywhere}
+.card-head{flex:none}
+.card-body{flex:1 1 auto;min-height:0;overflow:hidden}
+.card-foot{flex:none}
+.meta{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:.6em 1.6em}
+.meta dt{font-size:.78em;text-transform:uppercase;letter-spacing:.08em}
+.meta dd{min-height:1.5em;overflow-wrap:anywhere}
+.meta dd small{display:block;font-size:.85em;opacity:.7}
+.meta .fill dd{border-bottom:.3mm solid currentColor;opacity:.55;height:1.6em}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:start;vertical-align:middle;overflow-wrap:anywhere}
+th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ts .c-day{width:15%}.ts .c-time{width:9%}.ts .c-break{width:8%}.ts .c-hours{width:9%}.ts .c-ot{width:11%}.ts .c-rate{width:10%}.ts .c-amt{width:12%}
+.ts td.proj small{display:block;opacity:.7;font-size:.88em}
+.ts td.proj{padding-inline-end:1em}
+.ts .again .c-day{opacity:0}
+.ts td small.next{font-size:.7em;opacity:.7;white-space:nowrap}
+.card.roomy .ts td{padding-block:.95em}
+.card.roomy .ts .blank td{height:4.1em}
+.card.roomy .sums{margin-top:2.4em}
+.card.roomy .card-head .meta{margin-block:1.6em 1.8em}
+.card.dense .ts td{padding-block:.26em}
+.card.dense .ts th{padding-block:.35em}
+.card.dense .ts .c-day{width:12%}
+.card.dense .ts td.proj small{display:inline;margin-inline-start:.6em}
+.card.dense .ts .blank td{height:1.9em}
+.card.dense .sums{margin-top:1.1em}
+.card.dense .card-title{font-size:2.4em}
+.card.dense .meta{margin-block:.7em .8em}
+.card.dense .sig .line{height:2.4em}
+.sums{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:1.6em;margin-top:1.6em;align-items:start}
+.sums h2{font-size:.82em;text-transform:uppercase;letter-spacing:.09em;margin-bottom:.5em}
+.sums table td,.sums table th{padding:.22em 0}
+.sums .num{padding-inline-start:.6em}
+.tot div{display:flex;justify-content:space-between;gap:1em;padding:.22em 0}
+.tot dd{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.tot div{flex-wrap:wrap}
+.tot dd{margin-inline-start:auto}
+.tot .due{margin-top:.4em;padding-top:.5em;font-weight:700}
+.tot .blankline dt{white-space:nowrap}
+.tot .blankline dd{flex:1 0 50%;margin-inline-start:1em;height:1.8em;border-bottom:.3mm solid currentColor;opacity:.55}
+.card .ts .blank td{border-bottom:.25mm solid rgba(0,0,0,.5)}
+.card .ts .blank td+td{border-inline-start:.2mm solid rgba(0,0,0,.22)}
+.scribble{margin-top:1.8em}
+.scribble b{font-size:.82em;text-transform:uppercase;letter-spacing:.09em}
+.scribble div{height:13em;margin-top:.4em;background:repeating-linear-gradient(to bottom,transparent 0,transparent 2.4em,rgba(0,0,0,.3) 2.4em,rgba(0,0,0,.3) calc(2.4em + .25mm))}
+.rules{margin-top:1.2em;font-size:.82em;opacity:.8}
+.notes{margin-top:.8em;font-size:.9em}
+.notes p+p{margin-top:.4em}
+.card-foot .sigs{display:grid;grid-template-columns:2fr 1fr 2fr 1fr;gap:1.6em;align-items:end}
+.sig .line{display:block;height:3.4em;border-bottom:.3mm solid currentColor}
+.sig .cap{display:block;margin-top:.35em;font-size:.78em;text-transform:uppercase;letter-spacing:.08em}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .card{box-shadow:none}
+}
+
+.theme-office{background:#fff;color:#16181a;font-family:"Archivo","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;padding:calc(var(--k)*14mm) calc(var(--k)*14mm) calc(var(--k)*11mm)}
+.theme-office .card-title{font-size:2.9em;font-weight:850;font-stretch:96%;line-height:1;text-transform:uppercase;letter-spacing:-.005em;padding-bottom:.28em;border-bottom:.6mm solid #16181a}
+.theme-office .meta{margin:1.1em 0 1.3em}
+.theme-office .meta dt{font-weight:600;color:#1f7a35;letter-spacing:.1em}
+.theme-office .meta dd{font-weight:600;font-size:1.1em;border-bottom:.25mm solid #16181a;padding-bottom:.15em}
+.theme-office .meta .fill dd{border-bottom-width:.3mm}
+.theme-office .ts{border:.4mm solid #16181a}
+.theme-office .ts th{background:#dcdcd8;font-weight:750;text-transform:uppercase;font-size:.82em;letter-spacing:.06em;padding:.5em .55em;border:.25mm solid #16181a}
+.theme-office .ts td{padding:.5em .55em;border:.25mm solid #6b6e70;font-size:1em}
+.theme-office .ts td.c-day{text-transform:uppercase;font-size:.9em;letter-spacing:.03em;font-weight:500}
+.theme-office .ts td.c-day b{font-weight:800}
+.theme-office .ts .off td{background:#f1f1ee}
+.theme-office .ts .blank td{height:2.7em}
+.theme-office .ts .daytotal td{background:#efefec;font-weight:700;font-size:.92em}
+.theme-office .ts .grand td{background:#dcdcd8;font-weight:800;text-transform:uppercase;border-top:.4mm solid #16181a;font-size:1.05em}
+.theme-office .sums h2{font-weight:800;color:#16181a;border-bottom:.4mm solid #1f7a35;padding-bottom:.3em}
+.theme-office .sums table td{border-bottom:.2mm solid #c9c9c5}
+.theme-office .tot .sub{border-top:.25mm solid #16181a;font-weight:700}
+.theme-office .tot .due{border-top:.5mm solid #16181a;font-size:1.25em;color:#1f7a35;font-weight:850}
+.theme-office .dec{font-weight:400;opacity:.65}
+.theme-office .rules{font-style:normal;border-left:.8mm solid #1f7a35;padding-left:.9em}
+.theme-office .card-foot{padding-top:1.2em}
+.theme-office .sig .cap{font-weight:700;color:#16181a}
+
+</style>
+</head>
+<body>
+<article class="card theme-office roomy" style="--w:210mm;--h:297mm;--k:1.0000">
+<header class="card-head">
+<h1 class="card-title" dir="auto">Weekly timesheet</h1>
+<dl class="meta" style="--cols:4"><div><dt>Worker</dt><dd dir="auto">Maren Holt<small>Freelance product designer</small></dd></div><div><dt>Client</dt><dd dir="auto">Brightwater Studio<small>Reference: PO 2291</small></dd></div><div><dt>Period</dt><dd>2 Mar – 8 Mar 2026</dd></div><div><dt>Worker ID</dt><dd dir="auto">FL-0412</dd></div></dl>
+</header>
+<div class="card-body">
+<table class="ts"><thead><tr><th class="c-day" scope="col">Day</th><th class="c-proj" scope="col">Project and task</th><th class="c-time num" scope="col">Start</th><th class="c-time num" scope="col">End</th><th class="c-break num" scope="col">Break</th><th class="c-hours num" scope="col">Hours</th><th class="c-rate num" scope="col">Rate</th><th class="c-amt num" scope="col">Amount</th></tr></thead><tbody><tr class="first"><td class="c-day"><b>Mon</b> 2 Mar</td><td class="proj" dir="auto">Onboarding flow<small>Wireframes and review</small></td><td class="num">09:00</td><td class="num">12:30</td><td class="num">–</td><td class="num">3:30</td><td class="num">£48.00</td><td class="num">£168.00</td></tr><tr class="again"><td class="c-day"><b>Mon</b> 2 Mar</td><td class="proj" dir="auto">Onboarding flow<small>Prototype</small></td><td class="num">13:15</td><td class="num">17:40</td><td class="num">–</td><td class="num">4:30</td><td class="num">£48.00</td><td class="num">£216.00</td></tr><tr class="daytotal"><td class="c-day"></td><td class="proj">Day total</td><td></td><td></td><td></td><td class="num">8:00</td><td></td><td class="num">£384.00</td></tr><tr class="first"><td class="c-day"><b>Tue</b> 3 Mar</td><td class="proj" dir="auto">Onboarding flow<small>Usability test prep</small></td><td class="num">09:10</td><td class="num">17:25</td><td class="num">0:45</td><td class="num">7:30</td><td class="num">£48.00</td><td class="num">£360.00</td></tr><tr class="first"><td class="c-day"><b>Wed</b> 4 Mar</td><td class="proj" dir="auto">Design system<small>Button and form tokens</small></td><td class="num">08:50</td><td class="num">13:00</td><td class="num">0:15</td><td class="num">4:00</td><td class="num">£48.00</td><td class="num">£192.00</td></tr><tr class="again"><td class="c-day"><b>Wed</b> 4 Mar</td><td class="proj" dir="auto">Onboarding flow<small>Visual polish</small></td><td class="num">14:00</td><td class="num">18:20</td><td class="num">–</td><td class="num">4:15</td><td class="num">£52.00</td><td class="num">£221.00</td></tr><tr class="daytotal"><td class="c-day"></td><td class="proj">Day total</td><td></td><td></td><td></td><td class="num">8:15</td><td></td><td class="num">£413.00</td></tr><tr class="first"><td class="c-day"><b>Thu</b> 5 Mar</td><td class="proj" dir="auto">Design system<small>Documentation</small></td><td class="num">09:00</td><td class="num">16:30</td><td class="num">0:30</td><td class="num">7:00</td><td class="num">£48.00</td><td class="num">£336.00</td></tr><tr class="first"><td class="c-day"><b>Fri</b> 6 Mar</td><td class="proj" dir="auto">Brand refresh<small>Moodboards</small></td><td class="num">10:00</td><td class="num">15:00</td><td class="num">0:30</td><td class="num">4:30</td><td class="num">£48.00</td><td class="num">£216.00</td></tr><tr class="empty off"><td class="c-day"><b>Sat</b> 7 Mar</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="empty off"><td class="c-day"><b>Sun</b> 8 Mar</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody><tfoot><tr class="grand"><td colspan="5">Total</td><td class="num">35:15</td><td></td><td class="num">£1,709.00</td></tr></tfoot></table>
+<section class="sums">
+<div class="sum-project"><h2>By project</h2><table><tbody><tr><td dir="auto">Onboarding flow</td><td class="num">19:45</td><td class="num">£965.00</td></tr><tr><td dir="auto">Design system</td><td class="num">11:00</td><td class="num">£528.00</td></tr><tr><td dir="auto">Brand refresh</td><td class="num">4:30</td><td class="num">£216.00</td></tr></tbody></table></div>
+<div class="sum-week"><h2>By week</h2><table><tbody><tr><td>2 Mar</td><td class="num">35:15</td><td class="num">£1,709.00</td></tr></tbody></table></div>
+<dl class="tot"><div class=""><dt>Regular</dt><dd>35:15 <small class="dec">(35.25)</small></dd></div><div class="sub"><dt>Total</dt><dd>35:15 <small class="dec">(35.25)</small></dd></div><div class="due"><dt>Amount due</dt><dd>£1,709.00</dd></div></dl>
+</section>
+<p class="rules" dir="auto">Time rounded to the nearest 15 min</p>
+<div class="notes" dir="auto"><p class="notes-h"><b>Notes</b></p><p dir="auto">Visual polish was billed at the rush rate agreed on 3 March.</p></div>
+</div>
+<footer class="card-foot"><div class="sigs"><div class="sig"><span class="line"></span><span class="cap">Worker signature</span></div><div class="sig"><span class="line"></span><span class="cap">Date</span></div><div class="sig"><span class="line"></span><span class="cap">Approved by</span></div><div class="sig"><span class="line"></span><span class="cap">Date</span></div></div></footer>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.card').forEach(function(c){var b=c.querySelector('.card-body');var s=1;c.style.setProperty('--scale','1');while(b&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)&&s>0.5){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(b&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>
